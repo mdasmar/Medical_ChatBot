@@ -117,7 +117,6 @@ The application and deployment process use the following environment variables:
 | `AWS_SECRET_ACCESS_KEY` | AWS secret access key used by the deployment workflow |
 | `ECR_REPO` | Amazon ECR repository name |
 
-> **Security Note:** Never commit your `.env` file or real API keys to source control. Store deployment credentials in GitHub Actions Secrets and use secure credential management practices for production deployments.
 
 ## Create the Pinecone Knowledge Base
 
@@ -304,8 +303,6 @@ The EC2 instance used by the deployment workflow must have:
 - Appropriate AWS permissions to authenticate with ECR and pull container images.
 - Access to the required application environment variables.
 - The GitHub Actions self-hosted runner configured and registered with the repository.
-
-> **Deployment Security:** Prefer IAM roles and temporary credentials over long-lived AWS access keys wherever possible. Restrict inbound access to the application port and configure HTTPS through an appropriate reverse proxy or load balancer before exposing the chatbot publicly.
 
 ## Testing and Experiments
 
